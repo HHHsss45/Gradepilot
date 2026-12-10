@@ -1,0 +1,23 @@
+TA study, sessions: P1
+Answers graded: 40  (items = most doubtful Mohler answers for gpt-6-luna; scores 0-5)
+
+== P1
+  AI hidden      n= 20 | sec median  27.6 mean  39.7 | exact = r1 0.10  r2 0.25  AI 0.25 | QWK vs r1 -0.023 | mean |you-AI| 1.35
+  AI shown       n= 20 | sec median  58.8 mean  57.7 | exact = r1 0.30  r2 0.30  AI 0.40 | QWK vs r1 0.177 | mean |you-AI| 0.70
+  both           n= 40 | sec median  36.1 mean  48.7 | exact = r1 0.20  r2 0.28  AI 0.33 | QWK vs r1 0.060 | mean |you-AI| 1.02
+  anchoring: lands on the AI score 0.40 when shown vs 0.25 when hidden (diff +0.15)
+  time: shown/hidden median ratio 2.13
+
+== ALL
+  AI hidden      n= 20 | sec median  27.6 mean  39.7 | exact = r1 0.10  r2 0.25  AI 0.25 | QWK vs r1 -0.023 | mean |you-AI| 1.35
+  AI shown       n= 20 | sec median  58.8 mean  57.7 | exact = r1 0.30  r2 0.30  AI 0.40 | QWK vs r1 0.177 | mean |you-AI| 0.70
+  both           n= 40 | sec median  36.1 mean  48.7 | exact = r1 0.20  r2 0.28  AI 0.33 | QWK vs r1 0.060 | mean |you-AI| 1.02
+  anchoring: lands on the AI score 0.40 when shown vs 0.25 when hidden (diff +0.15)
+  time: shown/hidden median ratio 2.13
+
+Reference on the same answers (no person involved):
+  AI vs r1: exact 0.47, QWK 0.132   |   r2 vs r1: exact 0.17, QWK 0.065
+
+Projected TA time at the overall median (36 s/answer), Mohler 1535 answers:
+  review queue only (TA 10% = 154 answers): 93 min   |   grade everything: 924 min
+  Caveat: queue answers are the hardest ones, so the per-answer time is likely an over-estimate for 'grade everything'.
