@@ -1,0 +1,8 @@
+# versions used for the project analyses (Python 3.10)
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+pyarrow         # data/processed/*.parquet (scripts 01-03)
+openpyxl        # reading raw xlsx files (script 01-02)
+# API scripts (04, 20, 23, 37) use only the standard library + an OpenRouter key in .env
