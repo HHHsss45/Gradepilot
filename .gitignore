@@ -239,3 +239,6 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+
+# app and TA study outputs
+app_out/

@@ -341,6 +341,59 @@ Because of their licenses, this repository does not contain the original data of
 
 ## 8. App development
 
+The workflow in Section 3.2 runs as a command-line tool (`gradepilot/gradepilot.py`). To show how a TA would use it, we built a small web app on top of it. We also used the app for the only test in this project with a real person grading (Section 8.3).
+
+A 30-second demo video is at https://youtu.be/KSVsre4LvjM.
+
+### 8.1 What the app does
+
+- **Stack**: Streamlit (`app/app.py`). The app calls `gradepilot.py` (`load`, `route`, `finalize`, `qwk`) and does not re-implement grading or routing, so the app and the analyses give the same numbers.
+- **Scope**: priority mode (Section 3.3) on the Mohler demo data. It reads the AI scores already in `demo/` (Section 7.1), so it needs no API key and makes no API calls.
+
+| Screen | What the TA sees |
+|---|---|
+| 1. Start | Pick a batch (all 1,535 Mohler answers or one assignment), the low-cost model and the TA budget (the share of answers the TA reads). "Grade and rank" runs `route` and shows P, the probability that each AI score is correct. |
+| 2. Review queue | The answers with the lowest P come first. The TA reads the question, reference answer and student answer, and types a score. The AI score and its reason can be hidden to avoid anchoring. A demo shortcut fills the rest with rater 1, as in the simulation. |
+| 3. Report | Runs `finalize`: final score per answer and where it came from (AI kept or TA), agreement with rater 1, the consensus queue (Section 4.3), and CSV downloads. |
+| 4. Results | Agreement vs. TA budget, review in GradePilot order vs. random order, computed live from the saved AI scores, plus the headline table from Section 4.1 (copied, not recomputed). |
+| 5. TA study | A real person grades the top of the review queue, with the AI score shown for a random half. The app logs the score and seconds for each answer (Section 8.3). |
+
+### 8.2 How to run
+
+```bash
+cd Gradepilot
+cp -R demo/mohler_data data          # only if there is no data/ folder
+pip install -r requirements.txt      # includes streamlit, altair, matplotlib
+streamlit run app/app.py --server.address localhost
+```
+Runs are written to `app_out/` (ignored by git). Details are in [`app/README.md`](app/README.md).
+
+### 8.3 TA study: one real person in the review queue
+
+**Why.** The simulation copied rater 1's score into every reviewed answer, so it never measured how long review takes or whether seeing the AI score pulls the TA toward it (Section 6.2, limitation 1).
+
+**Design.** One team member (participant P1) graded the 40 most doubtful Mohler answers for gpt-6-luna (lowest P first) in screen 5. The order was random, and the AI score and its reason were shown for a random 20 and hidden for the other 20 (seed 1710). The app saved the score and the seconds per answer. Data: `study/logs/P1/`. Analysis: `scripts/50_ta_study.py` and `scripts/51_ta_study_plot.py` → `study/results/ta_study_v1.txt` and `ta_study_v1.png`.
+
+| Condition | n | Median seconds | Gave exactly the AI's score | Matched rater 1 exactly |
+|---|---|---|---|---|
+| AI score hidden | 20 | 27.6 | 25% | 10% |
+| AI score shown | 20 | 58.8 | 40% | 30% |
+| All | 40 | 36.1 | 33% | 20% |
+
+![TA study](study/results/ta_study_v1.png)
+
+- **Time.** The median was 36 seconds per answer. At that rate, the review queue at a 10% budget (154 answers) is about 1.5 hours, against about 15 hours to read all 1,535 answers. Queue answers are the hardest ones, so 36 s is probably an overestimate for grading everything.
+- **Anchoring.** With the AI score shown, P1 gave exactly the AI's score 40% of the time, against 25% with it hidden (+15 points, permutation p = 0.26). This is the direction anchoring predicts, but it is not significant.
+- **Why we make no speed claim.** Shown answers were slower (59 vs. 28 s), but shown screens also had the AI's reason to read, and 12 of the 20 shown answers fell in the first half of the session. The first 10 answers took a median of 71 s and the last 10 took 23 s. In the second half alone, the gap was small (27 vs. 23 s).
+- **Hard answers.** On these 40 answers the dataset's own two raters agree exactly on only 7 (18%), so low agreement with rater 1 is expected.
+
+What this changed in the app: the review queue lets the TA hide the AI score.
+
+### 8.4 Limitations of the app
+
+- One person and 40 answers is a pilot, not validation. Section 6.2, limitation 1, and future work ① (Section 6.3) still stand.
+- Not implemented: guarantee mode (calibration sample and diagnosis card), the upper-tier model, live API grading, ASAP and Powergrading (license, Section 7.2), a consensus discussion screen and use by several TAs at once.
+
 ---
 
 ## References (main)
